@@ -1,0 +1,8 @@
+# Your own settings and data. They belong in %LOCALAPPDATA%\career-site-alarm.
+site_alarm.toml
+mail_settings.json
+*.sqlite*
+*.log
+
+__pycache__/
+venv/
