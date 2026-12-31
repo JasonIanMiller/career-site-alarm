@@ -1,0 +1,61 @@
+# Career Site Alarm: your settings.
+#
+# setup_local.ps1 copies this file to %LOCALAPPDATA%\career-site-alarm\site_alarm.toml.
+# Edit that copy. Everything below is made up. Text after # is a comment.
+
+[mail]                              # where notices go. The alarm only adds its own message.
+address = "you@example.org"
+server = "imap.example.org"         # your mail provider's IMAP server
+port = 993                          # the encrypted IMAP port
+credential = "career-site-alarm"    # the entry's name in Windows Credential Manager. Never put the password here.
+
+[titles]                            # whole words, in any case
+include = ["gardener", "landscape", "horticulture"]     # listed first, as "Title match"
+glance = ["manager", "director", "lead"]                # listed after, as "Worth a glance"
+exclude = ["intern", "internship", "assistant", "sales"]    # never listed
+
+[places]                            # US towns as "City, ST". Remote US roles always count.
+include = ["Springfield, IL", "Decatur, IL"]
+
+[never_contact]                     # the alarm refuses these, even if you add them below by mistake
+names = []                          # an employer where you've already applied, for example
+addresses = []                      # "example.com" for a site, or "examplename" for a word in any address
+
+# ADDING AN EMPLOYER
+#   1. Read its robots.txt:  .\alarm.cmd add-check "Name" https://its-list-address
+#   2. Read its site terms. If they ban automated access, stop: leave it out.
+#   3. Add a block like the one below, with the date you did both in "approved".
+#   Its first read sends one "Open now" list. After that, only new roles are sent.
+#
+# SETTINGS FOR ONE EMPLOYER
+#   name, reader, url   required. The reader is its hiring system; see the README.
+#   approved            required. An employer without it is not read.
+#   enabled = false     switches it off. Say why in "hold".
+#   site                a page for people, linked when there are too many roles to list.
+#   searches            words to search for, one request each. Put {words} in the url.
+#   title_groups = 1    count only "Title match" titles, not "Worth a glance".
+#   read_pages = false  never open its job pages.
+#   first_place_only = true
+#                       its list names only the first of a role's places. Before leaving out a
+#                       role that looks too far away, the alarm opens its job page and checks
+#                       every place there. Things to know:
+#                       - If the page can't be read, the role is usually sent anyway, wherever it
+#                         is. So don't use this if robots.txt bars the job pages, or if they're on
+#                         another site that isn't in page_hosts.
+#                       - The first read opens a page for every role whose title fits, 5 seconds
+#                         or more apart, so a long list can take a long time.
+#                       - After the first read, more than 20 such roles at once become a count and
+#                         a link, so it doesn't suit a very busy list.
+#                       - It does nothing with read_pages = false.
+#   page_hosts          other hosts its job pages may be read from.
+#   gap_seconds         seconds between requests to its host. 5 is the least allowed.
+#   job_link            link pattern with {id}, for lists that give no link.
+#   private = true      dry runs print a count, not its roles.
+
+# [[employer]]
+# name = "Example Gardens"
+# reader = "greenhouse"
+# url = "https://jobs.example.org/v1/boards/examplegardens/jobs"
+# site = "https://www.example.org/careers"
+# approved = "2026-12-23"
+
